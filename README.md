@@ -1,4 +1,3 @@
-INICIO
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -170,7 +169,7 @@ INICIO
         // ==========================================
         const CONFIG = {
             whatsappNumber: "50586285249", // Tu número con código de país (sin el +)
-            pocketAccount: "8888-8888",    // Tu número o usuario de Pocket
+            LafiseAccount: "138035869",    // Tu número o usuario de Pocket
             currency: "C$",                // Símbolo de moneda
             deliveryZones: [
                 { id: "centro", name: "Zona Centro / Mercado", fee: 30 },
