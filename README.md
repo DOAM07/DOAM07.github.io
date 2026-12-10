@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -38,7 +39,7 @@
         <div class="max-w-3xl mx-auto">
             <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Entregas Rápidas</span>
             <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-3">¿Antojo de algo rico? ¡Pídelo ya!</h2>
-            <p class="text-gray-600 mt-2">Arma tu combo de chiverías, dulces y bebidas. Paga fácil con <strong>Pocket</strong> o en efectivo y recibe por <strong>WhatsApp</strong>.</p>
+            <p class="text-gray-600 mt-2">Arma tu combo de chiverías, dulces y bebidas. Paga fácil por <strong>Cuenta LAFISE</strong> o en efectivo y recibe por <strong>WhatsApp</strong>.</p>
         </div>
     </section>
 
@@ -125,13 +126,13 @@
                 <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Método de Pago</label>
                 <div class="grid grid-cols-2 gap-2">
                     <label class="cursor-pointer">
-                        <input type="radio" name="payment-method" value="Pocket" checked onchange="togglePocketInfo()" class="peer sr-only">
-                        <div class="p-2.5 text-center rounded-lg border-2 border-gray-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 font-bold text-sm text-purple-800 transition">
-                            <i class="fa-solid fa-wallet mr-1"></i> Pago Pocket
+                        <input type="radio" name="payment-method" value="Cuenta LAFISE" checked onchange="toggleLafiseInfo()" class="peer sr-only">
+                        <div class="p-2.5 text-center rounded-lg border-2 border-gray-200 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 font-bold text-sm text-emerald-900 transition">
+                            <i class="fa-solid fa-building-columns mr-1"></i> Cuenta LAFISE
                         </div>
                     </label>
                     <label class="cursor-pointer">
-                        <input type="radio" name="payment-method" value="Efectivo" onchange="togglePocketInfo()" class="peer sr-only">
+                        <input type="radio" name="payment-method" value="Efectivo" onchange="toggleLafiseInfo()" class="peer sr-only">
                         <div class="p-2.5 text-center rounded-lg border-2 border-gray-200 peer-checked:border-green-600 peer-checked:bg-green-50 font-bold text-sm text-green-800 transition">
                             <i class="fa-solid fa-money-bill-wave mr-1"></i> Efectivo
                         </div>
@@ -139,18 +140,19 @@
                 </div>
             </div>
 
-            <!-- Caja de Información Pocket -->
-            <div id="pocket-info" class="bg-purple-100 border border-purple-300 rounded-lg p-3 text-xs text-purple-900">
+            <!-- Caja de Información Cuenta LAFISE -->
+            <div id="lafise-info" class="bg-emerald-100 border border-emerald-300 rounded-lg p-3 text-xs text-emerald-950">
                 <div class="flex items-center justify-between font-bold mb-1">
-                    <span><i class="fa-solid fa-mobile-screen-button"></i> Transferencia Pocket</span>
-                    <button onclick="copyPocketNumber()" class="bg-purple-700 text-white px-2 py-0.5 rounded hover:bg-purple-800 text-[11px]">Copiar #</button>
+                    <span><i class="fa-solid fa-building-columns"></i> Transferencia a Cuenta LAFISE</span>
+                    <button type="button" onclick="copyLafiseAccount()" class="bg-emerald-800 text-white px-2 py-0.5 rounded hover:bg-emerald-900 text-[11px]">Copiar #</button>
                 </div>
-                <p>Envía el total (incluyendo delivery) al número Pocket: <strong id="pocket-number" class="text-sm">8888-8888</strong></p>
-                <p class="text-[11px] text-purple-700 mt-1">* Adjunta tu captura de comprobante en el chat de WhatsApp al enviar el pedido.</p>
+                <p id="lafise-account-type" class="font-semibold text-emerald-900">Cuenta de Ahorros C$</p>
+                <p>Transfiere el total (incluyendo delivery) a la cuenta LAFISE: <strong id="lafise-account" class="text-sm">0000-00000000</strong></p>
+                <p class="text-[11px] text-emerald-800 mt-1">* Adjunta tu captura de comprobante en el chat de WhatsApp al enviar el pedido.</p>
             </div>
 
             <!-- Botón Enviar por WhatsApp -->
-            <button onclick="sendWhatsAppOrder()" class="w-full bg-green-500 hover:bg-green-600 text-white font-extrabold py-3 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+            <button type="button" onclick="sendWhatsAppOrder()" class="w-full bg-green-500 hover:bg-green-600 text-white font-extrabold py-3 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
                 <i class="fa-brands fa-whatsapp text-2xl"></i> Enviar Pedido por WhatsApp
             </button>
         </div>
@@ -159,7 +161,7 @@
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-400 text-center py-6 mt-12 text-sm">
         <p>© 2026 Agencia Aguilar - Todos los derechos reservados.</p>
-        <p class="text-xs mt-1">Pedidos directos por WhatsApp | Aceptamos Pocket y Efectivo</p>
+        <p class="text-xs mt-1">Pedidos directos por WhatsApp | Aceptamos Cuenta LAFISE y Efectivo</p>
     </footer>
 
     <!-- Lógica JavaScript -->
@@ -168,9 +170,10 @@
         // CONFIGURACIÓN DE TU NEGOCIO (EDITA AQUÍ)
         // ==========================================
         const CONFIG = {
-            whatsappNumber: "50586285249", // Tu número con código de país (sin el +)
-            LafiseAccount: "138035869",    // Tu número o usuario de Pocket
-            currency: "C$",                // Símbolo de moneda
+            whatsappNumber: "50586285249",          // Tu número con código de país (sin el +)
+            lafiseAccount: "138035869",         // Tu número de cuenta LAFISE
+            lafiseAccountType: "Cuenta de Ahorros C$", // Tipo y moneda de la cuenta
+            currency: "C$",                         // Símbolo de moneda
             deliveryZones: [
                 { id: "centro", name: "Zona Centro / Mercado", fee: 30 },
                 { id: "norte", name: "Barrios del Norte", fee: 60 },
@@ -206,7 +209,8 @@
         let currentCategory = 'todos';
 
         // Inicializar página
-        document.getElementById('pocket-number').innerText = CONFIG.pocketAccount;
+        document.getElementById('lafise-account').innerText = CONFIG.lafiseAccount;
+        document.getElementById('lafise-account-type').innerText = CONFIG.lafiseAccountType;
         populateZones();
         renderProducts(products);
         updateCartUI();
@@ -366,17 +370,17 @@
             overlay.classList.toggle('hidden');
         }
 
-        // Mostrar/ocultar info de Pocket
-        function togglePocketInfo() {
+        // Mostrar/ocultar info de Cuenta LAFISE
+        function toggleLafiseInfo() {
             const method = document.querySelector('input[name="payment-method"]:checked').value;
-            const pocketBox = document.getElementById('pocket-info');
-            pocketBox.style.display = method === 'Pocket' ? 'block' : 'none';
+            const lafiseBox = document.getElementById('lafise-info');
+            lafiseBox.style.display = method === 'Cuenta LAFISE' ? 'block' : 'none';
         }
 
-        // Copiar número Pocket
-        function copyPocketNumber() {
-            navigator.clipboard.writeText(CONFIG.pocketAccount);
-            alert("Número Pocket copiado: " + CONFIG.pocketAccount);
+        // Copiar número de cuenta LAFISE
+        function copyLafiseAccount() {
+            navigator.clipboard.writeText(CONFIG.lafiseAccount);
+            alert("Número de cuenta LAFISE copiado: " + CONFIG.lafiseAccount);
         }
 
         // Enviar pedido a WhatsApp
@@ -416,8 +420,8 @@
             message += `\n*Subtotal:* ${CONFIG.currency}${subtotal.toFixed(2)}\n`;
             message += `*Delivery (${zone.name}):* ${CONFIG.currency}${deliveryFee.toFixed(2)}\n`;
             message += `*TOTAL A PAGAR: ${CONFIG.currency}${total.toFixed(2)}*\n`;
-            if (payment === 'Pocket') {
-                message += `_(Adjunto mi comprobante de pago Pocket)_ 📲`;
+            if (payment === 'Cuenta LAFISE') {
+                message += `_(Adjunto mi comprobante de transferencia a Cuenta LAFISE)_ 🏦`;
             }
 
             const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
